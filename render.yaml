@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: crypto-trading-bot
+    runtime: python
+    plan: free  # change to "starter" if you need 24/7 uptime
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: EXCHANGE_ID
+        value: binance
+      - key: USE_TESTNET
+        value: "true"
+      - key: SYMBOLS
+        value: "BTC/USDT,ETH/USDT"
+      # API_KEY and API_SECRET will be set manually in the Render dashboard
